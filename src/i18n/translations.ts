@@ -77,7 +77,8 @@ const en = {
     ],
   },
   contact: {
-    title: "Get in touch.",
+    title: "Build with SABER.",
+    titleMuted: "Let's talk about your data.",
     body: "Tell us about your company and what you need. We reply within one business day.",
     cta: "Email us",
     email: "hello@saberetl.com",
@@ -170,7 +171,8 @@ const es: Dict = {
     ],
   },
   contact: {
-    title: "Escríbenos.",
+    title: "Construye con SABER.",
+    titleMuted: "Hablemos de tus datos.",
     body: "Cuéntanos sobre tu empresa y lo que necesitas. Respondemos en un día hábil.",
     cta: "Envíanos un correo",
     email: "hello@saberetl.com",

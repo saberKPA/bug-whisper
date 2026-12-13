@@ -9,13 +9,13 @@ export const meta: Record<Lang, { title: string; description: string; locale: st
   en: {
     title: "SABER: Data infrastructure",
     description:
-      "SABER is the data infrastructure company. We build best-in-class software and help businesses make better decisions with their data.",
+      "Data infrastructure. Building the future. Better decisions with the best software, built in Latin America for companies across the region and beyond.",
     locale: "en_US",
   },
   es: {
     title: "SABER: Infraestructura de datos",
     description:
-      "SABER es la empresa de infraestructura de datos. Creamos software de primer nivel y ayudamos a las empresas a tomar mejores decisiones con sus datos.",
+      "Infraestructura de datos. Construyendo el futuro. Mejores decisiones con el mejor software, creado en Latinoamérica para empresas de la región y del mundo.",
     locale: "es_EC",
   },
 };

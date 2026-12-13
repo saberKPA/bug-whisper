@@ -27,8 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: m.description,
     authors: [{ name: "SABER" }],
     alternates: { canonical: `/${lang}`, languages: { en: "/en", es: "/es" } },
-    openGraph: { type: "website", url: `/${lang}`, title: m.title, description: m.description, locale: m.locale, siteName: "SABER", images: [{ url: "/og.png", width: 1200, height: 630, alt: "SABER" }] },
-    twitter: { card: "summary_large_image", title: m.title, description: m.description, images: ["/og.png"] },
+    openGraph: { type: "website", url: `/${lang}`, title: m.title, description: m.description, locale: m.locale, siteName: "SABER", images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "SABER" }] },
+    twitter: { card: "summary_large_image", title: m.title, description: m.description, images: ["/og.jpg"] },
     // SABER icon: the SVG switches ink with the browser theme; .ico is the
     // fallback for older browsers; the Apple icon is used on home screens.
     icons: {

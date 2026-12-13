@@ -20,7 +20,7 @@ const en = {
   },
   work: {
     title: "Our work.",
-    subtitle: "Products and data systems built on our own infrastructure.",
+    subtitle: "Products and data systems for the new era of software.",
     suma: {
       name: "SUMA",
       kind: "Medical infrastructure",
@@ -113,7 +113,7 @@ const es: Dict = {
   },
   work: {
     title: "Nuestro trabajo.",
-    subtitle: "Productos y sistemas de datos construidos sobre nuestra propia infraestructura.",
+    subtitle: "Productos y sistemas de datos para la nueva era del software.",
     suma: {
       name: "SUMA",
       kind: "Infraestructura médica",

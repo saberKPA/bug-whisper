@@ -8,10 +8,12 @@ import { clients, logoHeight } from "../site/clients";
 const SUMA_URL = "https://suma.saberetl.com";
 
 
-function ProjectTitle({ icon, name, kind }: { icon: string; name: string; kind: string }) {
+// Icons are sized so their rings match. SUMA's crosshair arms reach well past
+// its ring, so it is drawn larger and spills into the gap (same footprint).
+function ProjectTitle({ icon, name, kind, large }: { icon: string; name: string; kind: string; large?: boolean }) {
   return (
     <div className="flex items-center gap-3.5">
-      <BrandIcon src={icon} className="h-9 w-9 text-ink" />
+      <BrandIcon src={icon} className={large ? "-m-1 h-11 w-11 text-ink" : "h-9 w-9 text-ink"} />
       <div>
         <h3 className="text-title-3 text-ink">{name}</h3>
         <p className="text-mini text-ink-3">{kind}</p>
@@ -58,7 +60,7 @@ export function Work() {
         <Reveal>
           <article className="grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-2xl border border-line bg-surface-raised lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
             <div className="flex flex-col gap-6 p-7 md:p-9">
-              <ProjectTitle icon="/brand/suma-icon.svg" name={w.suma.name} kind={w.suma.kind} />
+              <ProjectTitle icon="/brand/suma-icon.svg" name={w.suma.name} kind={w.suma.kind} large />
               <p className="max-w-[440px] text-regular text-ink-2">{w.suma.body}</p>
               <div className="mt-auto">
                 <Points items={w.suma.points} />

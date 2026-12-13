@@ -52,7 +52,7 @@ const en = {
         quote:
           "Since I started with Saber, I have acquired the necessary tools to understand what financial steps I should take to grow. It has been a key guide to identify which aspects I should strengthen and which I should eliminate within my entrepreneurship. Thanks to the information and clarity it has provided me, today I can make more strategic decisions aligned with the growth of my business.",
         author: "The Health Bag",
-        company: "Healthcare & Wellness",
+        company: "Healthcare & Nutrition",
       },
       {
         quote:
@@ -145,7 +145,7 @@ const es: Dict = {
         quote:
           "Desde que empecé con Saber, he adquirido las herramientas necesarias para comprender qué pasos financieros debo tomar para crecer. Ha sido una guía clave para identificar qué aspectos debo fortalecer y cuáles debo eliminar dentro de mi emprendimiento. Gracias a la información y claridad que me ha brindado, hoy puedo tomar decisiones más estratégicas y alineadas con el crecimiento de mi negocio.",
         author: "The Health Bag",
-        company: "Salud y Bienestar",
+        company: "Salud y Nutrición",
       },
       {
         quote:

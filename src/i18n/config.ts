@@ -3,7 +3,7 @@ import type { Lang } from "./translations";
 export const languages: Lang[] = ["en", "es"];
 export const isLang = (v: string): v is Lang => (languages as string[]).includes(v);
 
-export const SITE_URL = "https://saberetl.com";
+export const SITE_URL = "https://www.saberetl.com";
 
 export const meta: Record<Lang, { title: string; description: string; locale: string }> = {
   en: {

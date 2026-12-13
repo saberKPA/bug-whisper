@@ -1,7 +1,7 @@
-import { createContext, useContext, useEffect, useState, ReactNode } from "react";
-import { translations, type Lang } from "@/i18n/translations";
+"use client";
 
-type Dict = (typeof translations)["en"];
+import { createContext, useContext, type ReactNode } from "react";
+import { translations, type Dict, type Lang } from "@/i18n/translations";
 
 interface LanguageContextType {
   lang: Lang;
@@ -11,26 +11,20 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(() => {
-    if (typeof window === "undefined") return "en";
-    const saved = localStorage.getItem("saber-lang");
-    return saved === "es" ? "es" : "en";
-  });
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
-  }, [lang]);
-
+/**
+ * Language comes from the URL (/en, /es). Switching remembers the choice in a
+ * cookie (used by the "/" redirect) and loads the other prerendered page. A full
+ * load, not a client transition: the whole document changes, <html lang> included.
+ */
+export function LanguageProvider({ lang, children }: { lang: Lang; children: ReactNode }) {
   const setLang = (l: Lang) => {
-    setLangState(l);
-    localStorage.setItem("saber-lang", l);
+    if (l === lang) return;
+    document.cookie = `saber-lang=${l}; path=/; max-age=31536000; samesite=lax`;
+    window.location.assign(`/${l}${window.location.hash}`);
   };
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang, t: translations[lang] as Dict }}>
-      {children}
-    </LanguageContext.Provider>
+    <LanguageContext.Provider value={{ lang, setLang, t: translations[lang] }}>{children}</LanguageContext.Provider>
   );
 }
 

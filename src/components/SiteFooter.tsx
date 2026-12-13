@@ -1,31 +1,48 @@
-import { SaberLogo } from "./SaberLogo";
+"use client";
+
 import { LanguageToggle } from "./LanguageToggle";
-import { ThemeToggle } from "./ThemeToggle";
+import { BrandIcon } from "./site/primitives";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export function SiteFooter() {
   const { t } = useLanguage();
   const year = new Date().getFullYear();
+  const links = [
+    { href: "#work", label: t.nav.work },
+    { href: "#customers", label: t.nav.customers },
+    { href: "#about", label: t.nav.about },
+    { href: `mailto:${t.contact.email}`, label: t.contact.email },
+  ];
+
   return (
-    <footer className="border-t border-border mt-24">
-      <div className="mx-auto max-w-[1280px] px-5 md:px-8 py-10 grid gap-8 md:grid-cols-3 items-start">
-        <div className="flex items-center gap-2.5">
-          <SaberLogo variant="mark" size={28} />
-          <div>
-            <div className="font-mono font-bold uppercase tracking-[0.18em] text-[14px]">SABER</div>
-            <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground mt-0.5">
-              {t.footer.tagline}
-            </div>
+    <footer className="border-t border-line">
+      <div className="container-page grid gap-10 py-14 md:grid-cols-12">
+        <div className="md:col-span-3">
+          <a href="#top" className="flex items-center gap-2.5" aria-label="SABER">
+            <BrandIcon src="/brand/saber-lockup.svg" className="h-[28px] w-[106px] text-ink" />
+          </a>
+        </div>
+        <div className="md:col-span-9 flex flex-col gap-8 sm:flex-row sm:justify-between">
+          <p className="text-small text-ink-3">{t.footer.tagline}</p>
+          <ul className="flex flex-col gap-2.5">
+            {links.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} className="text-small text-ink-3 transition-colors hover:text-ink">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-line">
+        <div className="container-page flex flex-col-reverse gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="text-mini text-ink-4">
+            © {year} SABER. {t.footer.rights}
           </div>
-        </div>
-
-        <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground md:text-center">
-          © {year} SABER · {t.footer.rights}
-        </div>
-
-        <div className="flex md:justify-end items-center gap-2">
-          <LanguageToggle />
-          <ThemeToggle />
+          <div className="flex items-center gap-2">
+            <LanguageToggle />
+          </div>
         </div>
       </div>
     </footer>

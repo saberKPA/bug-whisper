@@ -1,87 +1,164 @@
-import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
-import { SaberLogo } from "./SaberLogo";
-import { LanguageToggle } from "./LanguageToggle";
-import { ThemeToggle } from "./ThemeToggle";
+"use client";
+
+import { useEffect, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { cn } from "@/lib/utils";
+import { BrandIcon } from "./site/primitives";
+
+/** Text-only language switch, styled like Linear's "Log in". */
+function LangSwitch({ className }: { className?: string }) {
+  const { t, setLang } = useLanguage();
+  return (
+    <button
+      onClick={() => setLang(t.langSwitch.target)}
+      className={cn("h-8 rounded-full px-3 pt-[2px] text-mini font-[510] text-ink-3 transition-colors hover:text-ink", className)}
+    >
+      {t.langSwitch.label}
+    </button>
+  );
+}
 
 export function SiteHeader() {
   const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
+  // Mobile menu: lock page scroll while open; close on Escape or when the
+  // screen grows past the mobile breakpoint.
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const mq = window.matchMedia("(min-width: 768px)");
+    const onMq = () => mq.matches && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    mq.addEventListener("change", onMq);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+      mq.removeEventListener("change", onMq);
+    };
+  }, [open]);
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   const links = [
-    { href: "#services", label: t.nav.services },
-    { href: "#industries", label: t.nav.industries },
+    { href: "#work", label: t.nav.work },
+    { href: "#customers", label: t.nav.customers },
     { href: "#about", label: t.nav.about },
-    { href: "#contact", label: t.nav.contact },
   ];
 
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur transition-all",
-        scrolled && "border-foreground/20"
+        "sticky top-0 z-50 border-b transition-colors",
+        open
+          ? "border-transparent bg-surface"
+          : scrolled
+            ? "border-line bg-surface/80 backdrop-blur-[20px]"
+            : "border-transparent bg-transparent"
       )}
     >
-      <div className="mx-auto max-w-[1280px] px-5 md:px-8 h-14 flex items-center justify-between">
-        <a href="#top" className="flex items-center gap-2.5 group" aria-label="SABER home">
-          <SaberLogo variant="mark" size={26} />
-          <span className="font-mono font-bold uppercase tracking-[0.18em] text-[15px]">SABER</span>
+      <a
+        href="#content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-btn focus:px-3 focus:py-1.5 focus:text-mini focus:text-btn-ink"
+      >
+        {t.skip}
+      </a>
+      {/* Linear layout: logo left, nav links centred on the page, actions right.
+          Equal 1fr side columns keep the links truly centred whatever the widths.
+          Inter's capitals ride high in their line box, so header labels carry
+          pt-[2px]: that drops them 1px onto the same centre line as the
+          logo's letters and the Contact pill (measured, within half a pixel). */}
+      <div className="container-page flex h-[72px] items-center md:grid md:grid-cols-[1fr_auto_1fr]">
+        <a href="#top" className="flex items-center justify-self-start" aria-label="SABER">
+          {/* Official lockup: vector icon + "SABER" in Bank Gothic, drawn in the ink colour. */}
+          <BrandIcon src="/brand/saber-lockup.svg" className="h-[36px] w-[136px] text-ink" />
         </a>
 
-        <nav className="hidden md:flex items-center gap-7">
+        <nav className="hidden items-center md:flex" aria-label="Main">
           {links.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground transition-colors"
+              className="flex h-8 items-center rounded-full px-3 pt-[2px] text-mini font-[510] text-ink-3 transition-colors hover:text-ink"
             >
               {l.label}
             </a>
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-2">
-          <LanguageToggle />
-          <ThemeToggle />
+        <div className="hidden items-center gap-1 justify-self-end md:flex">
+          <LangSwitch />
+          <a
+            href="#contact"
+            className="flex h-8 items-center rounded-full bg-btn px-3 pt-[2px] text-mini font-[510] text-btn-ink transition-opacity hover:opacity-90"
+          >
+            {t.nav.cta}
+          </a>
         </div>
 
+        {/* Two lines that fold into an X. */}
         <button
-          className="md:hidden h-8 w-8 flex items-center justify-center border border-border"
+          className="relative -mr-2 ml-auto flex h-10 w-10 items-center justify-center rounded-full text-ink md:hidden"
           onClick={() => setOpen(!open)}
-          aria-label="Menu"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
         >
-          {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          <span
+            className={cn(
+              "absolute h-[1.5px] w-[18px] rounded-full bg-current transition-transform duration-300 ease-out",
+              open ? "rotate-45" : "-translate-y-[3.5px]"
+            )}
+          />
+          <span
+            className={cn(
+              "absolute h-[1.5px] w-[18px] rounded-full bg-current transition-transform duration-300 ease-out",
+              open ? "-rotate-45" : "translate-y-[3.5px]"
+            )}
+          />
         </button>
       </div>
 
       {open && (
-        <div className="md:hidden border-t border-border bg-background">
-          <nav className="px-5 py-4 flex flex-col gap-3">
-            {links.map((l) => (
+        <div
+          id="mobile-menu"
+          className="fixed inset-x-0 bottom-0 top-[72px] flex flex-col bg-surface md:hidden"
+        >
+          <nav className="container-page flex flex-col gap-1 pt-6" aria-label="Main">
+            {links.map((l, i) => (
               <a
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="font-mono text-[12px] uppercase tracking-[0.14em] text-foreground py-1"
+                className="menu-in py-2.5 text-title-1 text-ink transition-colors active:text-ink-3"
+                style={{ animationDelay: `${40 + i * 50}ms` }}
               >
                 {l.label}
               </a>
             ))}
-            <div className="flex items-center gap-2 pt-3 border-t border-border">
-              <LanguageToggle />
-              <ThemeToggle />
-            </div>
           </nav>
+
+          <div
+            className="menu-in container-page mt-auto flex flex-col gap-3 pb-[max(24px,env(safe-area-inset-bottom))]"
+            style={{ animationDelay: `${40 + links.length * 50}ms` }}
+          >
+            <a
+              href="#contact"
+              onClick={() => setOpen(false)}
+              className="flex h-12 items-center justify-center rounded-full bg-btn text-regular font-[510] text-btn-ink"
+            >
+              {t.nav.cta}
+            </a>
+            <LangSwitch className="h-11 self-center pt-0 text-small" />
+          </div>
         </div>
       )}
     </header>

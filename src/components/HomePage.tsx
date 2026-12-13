@@ -1,24 +1,20 @@
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Hero } from "@/components/sections/Hero";
-import { Services } from "@/components/sections/Services";
-import { Industries } from "@/components/sections/Industries";
+import { Work } from "@/components/sections/Work";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { About } from "@/components/sections/About";
-
 import { Contact } from "@/components/sections/Contact";
 
-export default function Home() {
+export function HomePage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-surface text-ink">
       <SiteHeader />
-      <main>
+      <main id="content">
         <Hero />
-        <Services />
-        <Industries />
+        <Work />
         <Testimonials />
         <About />
-        
         <Contact />
       </main>
       <SiteFooter />

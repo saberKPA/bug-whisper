@@ -1,66 +1,51 @@
+"use client";
+
 import { useLanguage } from "@/contexts/LanguageContext";
-import { ArrowRight } from "lucide-react";
-import { SaberLogo } from "../SaberLogo";
+import MosaicShaderBackground from "@/components/ui/mosaic-shader-background";
+import { ButtonLink, Reveal } from "../site/primitives";
+import { useIsMobile } from "@/hooks/use-mobile";
+
+// Background settings per screen size. Blobs are sized against the screen
+// height but drift within its width, so on a tall, narrow phone the desktop
+// values pile into one white mass: phones get fewer, smaller, dimmer blobs.
+// `floor` adds an uneven band of light along the bottom that wanders on its
+// own, on top of the drifting blobs.
+const SKY = {
+  desktop: { intensity: 1.0, contrast: 1.8, blobs: 7, blobSize: 0.45, rows: 52, speed: 0.3, floor: { height: 0.24, strength: 0.7 } },
+  mobile: { intensity: 1.15, contrast: 1.8, blobs: 5, blobSize: 0.33, rows: 60, speed: 0.3, floor: { height: 0.26, strength: 1.0 } },
+};
 
 export function Hero() {
   const { t } = useLanguage();
+  const h = t.hero;
+  const isMobile = useIsMobile();
   return (
-    <section id="top" className="relative border-b border-border overflow-hidden">
-      {/* Grid background */}
-      <div
-        aria-hidden
-        className="absolute inset-0 opacity-[0.07] pointer-events-none"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, hsl(var(--foreground)) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--foreground)) 1px, transparent 1px)",
-          backgroundSize: "56px 56px",
-        }}
-      />
-      {/* Scan lines */}
-      <div
-        aria-hidden
-        className="absolute inset-0 opacity-[0.04] pointer-events-none"
-        style={{
-          backgroundImage:
-            "repeating-linear-gradient(0deg, hsl(var(--foreground)) 0 1px, transparent 1px 4px)",
-        }}
-      />
-
-      <div className="relative mx-auto max-w-[1280px] px-5 md:px-8 py-20 md:py-32">
-        <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground flex items-center gap-2">
-          <span className="inline-block h-1.5 w-1.5 bg-foreground" />
-          {t.hero.eyebrow}
+    // Full first screen, pulled up under the 72px sticky header.
+    <section id="top" className="-mt-[72px]">
+      <MosaicShaderBackground accent="mono" {...(isMobile ? SKY.mobile : SKY.desktop)} interactive={false} height="100svh">
+        {/* Scrim behind the copy so the tiles never fight the text. On phones the
+            copy spans the full width, so it gets a full-width band instead of the
+            left-weighted pool used on wider screens. */}
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_18%,lch(var(--surface)/0.88)_36%,lch(var(--surface)/0.88)_70%,transparent_80%)] md:hidden" />
+        <div className="pointer-events-none absolute inset-0 hidden bg-[radial-gradient(ellipse_60%_65%_at_22%_55%,lch(var(--surface)/0.85),transparent_75%)] md:block" />
+        <div className="container-page relative flex h-full flex-col justify-center pt-[72px]">
+          <Reveal>
+            <h1 className="[text-wrap:balance] text-display-3 text-ink sm:text-display-2">
+              <span className="text-ink">{h.title}</span>{" "}
+              {/* the gray sentence starts its own line on wider screens */}
+              <br className="hidden md:block" />
+              <span className="text-ink-3">{h.titleMuted}</span>
+            </h1>
+            <p className="mt-6 max-w-[540px] text-large [text-wrap:pretty] md:[text-wrap:balance] text-ink-2 md:text-lead md:text-ink-3">{h.subtitle}</p>
+          </Reveal>
+          <Reveal delay={100} className="mt-10 flex flex-wrap items-center gap-3">
+            <ButtonLink href="#contact">{h.cta}</ButtonLink>
+            <ButtonLink href="#work" variant="ghost">
+              {h.secondary}
+            </ButtonLink>
+          </Reveal>
         </div>
-
-        <h1 className="mt-6 font-mono font-bold tracking-tight text-foreground text-[44px] leading-[1.02] sm:text-[64px] md:text-[88px] lg:text-[112px] uppercase">
-          {t.hero.title}
-        </h1>
-
-        <p className="mt-8 max-w-2xl text-[17px] md:text-[19px] leading-[1.55] text-muted-foreground">
-          {t.hero.subtitle}
-        </p>
-
-        <div className="mt-10 flex flex-wrap items-center gap-3">
-          <a
-            href="#contact"
-            className="group inline-flex items-center gap-2 bg-foreground text-background px-5 py-3 font-mono text-[12px] uppercase tracking-[0.14em] hover:bg-foreground/85 transition-colors"
-          >
-            {t.hero.cta}
-            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-          </a>
-          <a
-            href="#services"
-            className="inline-flex items-center gap-2 border border-border px-5 py-3 font-mono text-[12px] uppercase tracking-[0.14em] hover:border-foreground transition-colors"
-          >
-            {t.hero.secondary}
-          </a>
-        </div>
-
-        {/* Big watermark logo */}
-        <div className="hidden lg:block absolute right-8 top-1/2 -translate-y-1/2 opacity-[0.08] pointer-events-none">
-          <SaberLogo variant="mark" size={460} />
-        </div>
-      </div>
+      </MosaicShaderBackground>
     </section>
   );
 }

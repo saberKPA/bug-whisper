@@ -1,33 +1,24 @@
+"use client";
+
 import { useLanguage } from "@/contexts/LanguageContext";
-import { SectionHeading } from "./SectionHeading";
-import { SaberLogo } from "../SaberLogo";
+import { Reveal, SectionHeading } from "../site/primitives";
+import { LatamMap } from "./LatamMap";
 
 export function About() {
   const { t } = useLanguage();
+  const a = t.about;
   return (
-    <section id="about" className="border-b border-border">
-      <div className="mx-auto max-w-[1280px] px-5 md:px-8 py-20 md:py-28 grid lg:grid-cols-2 gap-12 items-start">
+    <section id="about" className="container-page py-24 md:py-32">
+      <div className="grid items-center gap-12 border-t border-line pt-14 md:grid-cols-2 md:gap-16">
         <div>
-          <SectionHeading eyebrow={t.about.eyebrow} title={t.about.title} />
-          <p className="text-[16px] md:text-[18px] leading-[1.65] text-muted-foreground max-w-xl">
-            {t.about.body}
-          </p>
+          <SectionHeading title={a.title} subtitle={a.subtitle} />
+          <Reveal delay={80} className="mt-8 space-y-5 text-large text-ink-2 [text-wrap:pretty]">
+            {a.body.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </Reveal>
         </div>
-        <div className="relative aspect-square border border-border flex items-center justify-center overflow-hidden">
-          <div
-            aria-hidden
-            className="absolute inset-0 opacity-[0.08]"
-            style={{
-              backgroundImage:
-                "linear-gradient(to right, hsl(var(--foreground)) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--foreground)) 1px, transparent 1px)",
-              backgroundSize: "32px 32px",
-            }}
-          />
-          <SaberLogo variant="mark" size={240} />
-          <div className="absolute bottom-3 left-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-            SABER · CORE
-          </div>
-        </div>
+        <LatamMap className="mx-auto w-full max-w-[520px]" />
       </div>
     </section>
   );

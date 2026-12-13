@@ -1,73 +1,72 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * SABER color system: LCH, monochrome.
+ *
+ * Like Linear, every color is built in LCH (lightness, chroma, hue) instead of
+ * HSL, because LCH lightness is perceptual: a step of +3 L looks like the same
+ * step whether you are near black or near white. That makes it possible to
+ * build the whole palette as an even lightness ladder from one base value.
+ *
+ * Chroma is near 0 (a trace of warmth, H 85) so it reads as soft black and
+ * white: off-black and off-white rather than #000 and #fff. Each token is
+ * stored as an "L C H" triplet so Tailwind can add alpha: lch(var(--x) / a).
+ *
+ *   surface  — page background
+ *   raised   — cards and windows       (surface + 1 step)
+ *   panel    — inputs, inner panels    (surface + 2 steps)
+ *   hover    — hover and selected rows (surface + 3 steps)
+ *   line     — hairline borders
+ *   line-2   — strong borders, dividers you should notice
+ *   ink      — primary text
+ *   ink-2    — secondary text
+ *   ink-3    — tertiary text, labels
+ *   ink-4    — disabled text, decoration
+ */
+
 @layer base {
-  /* LIGHT = pure white */
   :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 0%;
+    /* Dark only (the site has no light mode). Off-black, not #000, with a
+       trace of warm chroma and a lifted ladder so contrast is comfortable. */
+    --surface: 4.5 0.6 85;
+    --raised: 7 0.6 85;
+    --panel: 9.5 0.6 85;
+    --hover: 12 0.6 85;
+    --line: 13.5 0.6 85;
+    --line-2: 20 0.6 85;
+    --ink: 91 1.2 85;
+    --ink-2: 75 1 85;
+    --ink-3: 59 0.8 85;
+    --ink-4: 43 0.8 85;
+    --btn: 89 1.2 85;
+    --btn-ink: 4.5 0.6 85;
 
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 0%;
+    /* shadcn/ui aliases */
+    --background: var(--surface);
+    --foreground: var(--ink);
+    --card: var(--raised);
+    --card-foreground: var(--ink);
+    --popover: var(--raised);
+    --popover-foreground: var(--ink);
+    --primary: var(--ink);
+    --primary-foreground: var(--surface);
+    --secondary: var(--panel);
+    --secondary-foreground: var(--ink);
+    --muted: var(--panel);
+    --muted-foreground: var(--ink-3);
+    --accent: var(--hover);
+    --accent-foreground: var(--ink);
+    --destructive: var(--ink);
+    --destructive-foreground: var(--surface);
+    --border: var(--line);
+    --input: var(--line-2);
+    --ring: var(--ink-3);
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 0%;
-
-    --primary: 0 0% 0%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 0 0% 96%;
-    --secondary-foreground: 0 0% 0%;
-
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 38%;
-
-    --accent: 0 0% 92%;
-    --accent-foreground: 0 0% 0%;
-
-    --destructive: 0 0% 0%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 0 0% 86%;
-    --input: 0 0% 86%;
-    --ring: 0 0% 0%;
-
-    --radius: 0rem;
+    --radius: 0.625rem;
   }
 
-  /* DARK = pure black */
-  .dark {
-    --background: 0 0% 0%;
-    --foreground: 0 0% 100%;
-
-    --card: 0 0% 0%;
-    --card-foreground: 0 0% 100%;
-
-    --popover: 0 0% 4%;
-    --popover-foreground: 0 0% 100%;
-
-    --primary: 0 0% 100%;
-    --primary-foreground: 0 0% 0%;
-
-    --secondary: 0 0% 8%;
-    --secondary-foreground: 0 0% 100%;
-
-    --muted: 0 0% 8%;
-    --muted-foreground: 0 0% 62%;
-
-    --accent: 0 0% 12%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 0% 100%;
-    --destructive-foreground: 0 0% 0%;
-
-    --border: 0 0% 18%;
-    --input: 0 0% 18%;
-    --ring: 0 0% 100%;
-  }
 }
 
 @layer base {
@@ -76,29 +75,136 @@
   }
 
   html {
-    background-color: hsl(0 0% 100%);
+    background-color: lch(var(--surface));
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    /* Scrollbar blends into the page: off-black track, quiet thumb. */
+    scrollbar-width: thin;
+    scrollbar-color: lch(var(--line-2)) lch(var(--surface));
   }
-
-  html.dark {
-    background-color: hsl(0 0% 0%);
+  /* Safari and older Chromium (ignored where scrollbar-color is supported). */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: lch(var(--surface)); }
+  ::-webkit-scrollbar-thumb {
+    background: lch(var(--line-2));
+    border-radius: 999px;
+    border: 3px solid lch(var(--surface));
   }
+  ::-webkit-scrollbar-thumb:hover { background: lch(var(--ink-4)); }
+  ::-webkit-scrollbar-corner { background: lch(var(--surface)); }
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     font-size: 15px;
+    line-height: 1.6;
+    letter-spacing: -0.011em;
+    /* Same Inter alternates linear.app uses: flat-top 1, rounded quotes and commas */
+    font-feature-settings: "cv01", "ss03";
+    text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   ::selection {
-    background-color: hsl(var(--foreground));
-    color: hsl(var(--background));
+    background-color: lch(var(--ink) / 0.9);
+    color: lch(var(--surface));
+  }
+
+  :focus-visible {
+    outline: 2px solid lch(var(--ink-3));
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1200px] px-6 md:px-8;
+  }
+
+  /* Mobile menu items: rise and fade in, staggered by inline animation-delay */
+  .menu-in {
+    animation: menu-in 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  @keyframes menu-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .menu-in { animation: none; }
+  }
+
+  .eyebrow {
+    @apply flex items-center gap-2 text-[13px] text-ink-3;
+  }
+
+  /* Hairline grid used behind figures */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, lch(var(--ink) / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, lch(var(--ink) / 0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent);
+    mask-image: linear-gradient(to bottom, black 55%, transparent);
+  }
+
+  .fade-x {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+  }
+
+  /* Soft top light, the only "color" on the page */
+  .glow-top {
+    background: radial-gradient(60% 50% at 50% 0%, lch(var(--ink) / 0.06), transparent 70%);
+  }
+
+  .shadow-window {
+    box-shadow:
+      0 0 0 1px lch(var(--line)),
+      0 1px 0 0 lch(var(--ink) / 0.04) inset,
+      0 30px 80px -20px lch(0 0 0 / 0.35);
   }
 }
 
 @layer utilities {
   .font-mono {
-    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+    font-feature-settings: normal;
   }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--delay, 0ms);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+@keyframes dash {
+  to { stroke-dashoffset: -20; }
+}
+
+.animate-pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+.animate-dash { animation: dash 1.2s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; filter: none; transition: none; }
+  .animate-pulse-dot, .animate-dash { animation: none; }
 }

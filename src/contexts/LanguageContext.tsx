@@ -20,7 +20,7 @@ export function LanguageProvider({ lang, children }: { lang: Lang; children: Rea
   const setLang = (l: Lang) => {
     if (l === lang) return;
     document.cookie = `saber-lang=${l}; path=/; max-age=31536000; samesite=lax`;
-    window.location.assign(`/${l}${window.location.hash}`);
+    window.location.assign(window.location.pathname.replace(/^\/(en|es)(?=\/|$)/, `/${l}`) + window.location.hash);
   };
 
   return (

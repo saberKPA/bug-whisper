@@ -4,21 +4,24 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/** Fades children in the first time they scroll into view. */
+/** Fades children in the first time they scroll into view. `now` is for the
+ * first screen: the fade runs in CSS on load instead of waiting for scripts. */
 export function Reveal({
   children,
   delay = 0,
   className,
+  now,
 }: {
   children: ReactNode;
   delay?: number;
   className?: string;
+  now?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || now) return;
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -30,10 +33,10 @@ export function Reveal({
     );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [now]);
 
   return (
-    <div ref={ref} className={cn("reveal", className)} style={{ "--delay": `${delay}ms` } as CSSProperties}>
+    <div ref={ref} className={cn(now ? "reveal-now" : "reveal", className)} style={{ "--delay": `${delay}ms` } as CSSProperties}>
       {children}
     </div>
   );
@@ -100,7 +103,7 @@ export function ButtonLink({
       href={href}
       {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
       className={cn(
-        "group inline-flex h-10 items-center gap-2 rounded-full px-4 text-regular font-[510] transition-colors",
+        "group inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full px-4 text-regular font-[510] transition-colors",
         variant === "primary"
           ? "bg-btn text-btn-ink hover:opacity-90"
           : "border border-line bg-surface-panel text-ink hover:bg-surface-hover",

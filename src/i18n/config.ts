@@ -5,6 +5,16 @@ export const isLang = (v: string): v is Lang => (languages as string[]).includes
 
 export const SITE_URL = "https://www.saberetl.com";
 
+// SABER's LinkedIn company page. Leave empty to hide the footer link.
+export const LINKEDIN_URL = "https://www.linkedin.com/company/saberetlec";
+
+// SABER's WhatsApp Business number: country code and number, digits only
+// (e.g. "593991234567"). Leave empty to hide the WhatsApp buttons.
+export const WHATSAPP_NUMBER = "593969282694";
+
+export const whatsappLink = (text: string) =>
+  WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}` : "";
+
 export const meta: Record<Lang, { title: string; description: string; locale: string }> = {
   en: {
     title: "SABER: Data infrastructure",

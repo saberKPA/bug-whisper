@@ -4,6 +4,8 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import MosaicShaderBackground from "@/components/ui/mosaic-shader-background";
 import { ButtonLink, Reveal } from "../site/primitives";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { whatsappLink } from "@/i18n/config";
+import { MessageCircle } from "lucide-react";
 
 // The hero's mosaic, turned down: fewer, dimmer blobs and a slower drift, so
 // the closing card echoes the first screen without competing with the copy.
@@ -14,8 +16,9 @@ const SKY = {
 };
 
 export function Contact() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const c = t.contact;
+  const wa = whatsappLink(c.whatsappText);
   const isMobile = useIsMobile();
   return (
     <section id="contact" className="container-page pb-28 pt-8 md:pb-36">
@@ -31,7 +34,17 @@ export function Contact() {
             </h2>
             <p className="mx-auto mt-5 max-w-[420px] text-large text-ink-2 [text-wrap:pretty]">{c.body}</p>
             <div className="mt-9 flex flex-col items-center gap-4 sm:flex-row sm:gap-5">
-              <ButtonLink href={`mailto:${c.email}`}>{c.cta}</ButtonLink>
+              <div className="flex flex-col items-center gap-3 min-[420px]:flex-row">
+                <ButtonLink href={`/${lang}/contact`} arrow>
+                  {c.cta}
+                </ButtonLink>
+                {wa && (
+                  <ButtonLink href={wa} variant="ghost" external>
+                    <MessageCircle className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    {c.whatsapp}
+                  </ButtonLink>
+                )}
+              </div>
               <a href={`mailto:${c.email}`} className="text-small text-ink-3 transition-colors hover:text-ink">
                 {c.email}
               </a>

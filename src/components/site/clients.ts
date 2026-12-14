@@ -3,8 +3,8 @@
 // renders crisp on the dark site with no CSS filters. `scale` balances them
 // optically: a wide wordmark (Kicos) sits lower than a compact mark (Ventura).
 export const clients: { src: string; alt: string; width: number; height: number; scale: number; named?: boolean }[] = [
-  { src: "/clients/tthb.png", alt: "The Health Bag", width: 408, height: 240, scale: 1 },
-  { src: "/clients/kicos.png", alt: "Kicos", width: 762, height: 240, scale: 0.6 },
+  { src: "/clients/tthb.png", alt: "The Health Bag", width: 204, height: 120, scale: 1 },
+  { src: "/clients/kicos.png", alt: "Kicos", width: 381, height: 120, scale: 0.6 },
   // Icon only: the source's "Ventura Fitness Club" lettering is too low-res to
   // show. Where the name isn't already written beside it, `named` asks for it
   // as live text next to the icon.

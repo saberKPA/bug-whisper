@@ -29,7 +29,7 @@ export function Hero() {
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_18%,lch(var(--surface)/0.88)_36%,lch(var(--surface)/0.88)_70%,transparent_80%)] md:hidden" />
         <div className="pointer-events-none absolute inset-0 hidden bg-[radial-gradient(ellipse_60%_65%_at_22%_55%,lch(var(--surface)/0.85),transparent_75%)] md:block" />
         <div className="container-page relative flex h-full flex-col justify-center pt-[72px]">
-          <Reveal>
+          <Reveal now>
             <h1 className="[text-wrap:balance] text-display-3 text-ink sm:text-display-2">
               <span className="text-ink">{h.title}</span>{" "}
               {/* the gray sentence starts its own line on wider screens */}
@@ -38,7 +38,7 @@ export function Hero() {
             </h1>
             <p className="mt-6 max-w-[540px] text-large [text-wrap:pretty] md:[text-wrap:balance] text-ink-2 md:text-lead md:text-ink-3">{h.subtitle}</p>
           </Reveal>
-          <Reveal delay={100} className="mt-10 flex flex-wrap items-center gap-3">
+          <Reveal now delay={100} className="mt-10 flex flex-wrap items-center gap-3">
             <ButtonLink href="#contact">{h.cta}</ButtonLink>
             <ButtonLink href="#work" variant="ghost">
               {h.secondary}

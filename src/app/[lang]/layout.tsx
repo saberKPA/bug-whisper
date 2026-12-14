@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { Providers } from "@/components/Providers";
-import { isLang, languages, meta, SITE_URL } from "@/i18n/config";
+import { isLang, languages, LINKEDIN_URL, meta, SITE_URL } from "@/i18n/config";
 import "@/index.css";
 
 const inter = Inter({ subsets: ["latin"], axes: ["opsz"], variable: "--font-inter", display: "swap" });
@@ -46,8 +47,9 @@ const orgJsonLd = {
   "@type": "Organization",
   name: "SABER",
   url: SITE_URL,
-  description: "Data infrastructure company building products and offering data services.",
+  description: "Data infrastructure for the new era of software. SABER builds products and data systems for companies in Latin America and beyond.",
   email: "hello@saberetl.com",
+  ...(LINKEDIN_URL ? { sameAs: [LINKEDIN_URL] } : {}),
 };
 
 export default async function RootLayout({ children, params }: Props & { children: ReactNode }) {
@@ -58,6 +60,8 @@ export default async function RootLayout({ children, params }: Props & { childre
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
         <Providers lang={lang}>{children}</Providers>
+        {/* Vercel Web Analytics: page views only, no cookies (see /privacy) */}
+        <Analytics />
       </body>
     </html>
   );

@@ -1,5 +1,5 @@
 "use client";
-import { SquareArrowOutUpRight } from "lucide-react";
+import { ArrowRight, SquareArrowOutUpRight } from "lucide-react";
 
 import { useLanguage } from "@/contexts/LanguageContext";
 import { BrandIcon, Reveal, SectionHeading } from "../site/primitives";
@@ -47,6 +47,16 @@ function Points({ items, short = "sm" }: { items: string[]; short?: "sm" | "lg" 
   );
 }
 
+function LearnMore({ href, name, children }: { href: string; name: string; children: string }) {
+  return (
+    <a href={href} className="group -mt-2 inline-flex w-fit items-center gap-1.5 text-small font-[510] text-ink transition-colors hover:text-ink-2">
+      {children}
+      <span className="sr-only"> {name}</span>
+      <ArrowRight aria-hidden className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" strokeWidth={1.75} />
+    </a>
+  );
+}
+
 export function Work() {
   const { t, lang } = useLanguage();
   const w = t.work;
@@ -62,6 +72,7 @@ export function Work() {
             <div className="flex flex-col gap-6 p-7 md:p-9">
               <ProjectTitle icon="/brand/suma-icon.svg" name={w.suma.name} kind={w.suma.kind} large />
               <p className="max-w-[440px] text-regular text-ink-2">{w.suma.body}</p>
+              <LearnMore href={`/${lang}/suma`} name={w.suma.name}>{w.learnMore}</LearnMore>
               <div className="mt-auto">
                 <Points items={w.suma.points} />
               </div>
@@ -85,6 +96,8 @@ export function Work() {
                 <img
                   key={lang}
                   src={`/products/suma-app-${lang}.webp`}
+                  srcSet={`/products/suma-app-${lang}-1200.webp 1200w, /products/suma-app-${lang}.webp 2400w`}
+                  sizes="(min-width: 1024px) 820px, (min-width: 640px) 110vw, 180vw"
                   alt={w.suma.caption}
                   width={2400}
                   height={1200}
@@ -108,6 +121,7 @@ export function Work() {
             <article className="flex h-full flex-col gap-6 overflow-hidden rounded-2xl border border-line bg-surface-raised p-7 md:p-9">
               <ProjectTitle icon="/brand/seda-icon.svg" name={w.seda.name} kind={w.seda.kind} />
               <p className="max-w-[460px] text-regular text-ink-2 [text-wrap:pretty]">{w.seda.body}</p>
+              <LearnMore href={`/${lang}/seda`} name={w.seda.name}>{w.learnMore}</LearnMore>
               <Points items={w.seda.points} short="lg" />
               <div className="mt-auto border-t border-line pt-6">
                 <p className="text-micro text-ink-4">{w.seda.clientsLabel}</p>

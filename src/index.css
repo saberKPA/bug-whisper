@@ -176,6 +176,13 @@
   }
 }
 
+/* Header dropdown */
+.menu-pop { animation: menu-pop 0.18s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes menu-pop {
+  from { opacity: 0; transform: translate(-50%, -4px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
 /* Scroll reveal */
 .reveal {
   opacity: 0;
@@ -189,6 +196,17 @@
 .reveal.is-in {
   opacity: 1;
   transform: none;
+}
+
+/* Above the fold: the same fade, run by CSS as soon as the page paints, so the
+   first screen never waits for JavaScript (it is the page's largest paint). */
+.reveal-now {
+  animation: reveal-now 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay, 0ms) both;
+}
+
+@keyframes reveal-now {
+  from { opacity: 0.01; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
 }
 
 @keyframes pulse-dot {
@@ -206,5 +224,6 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; filter: none; transition: none; }
+  .reveal-now, .menu-pop { animation: none; }
   .animate-pulse-dot, .animate-dash { animation: none; }
 }

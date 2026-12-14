@@ -11,6 +11,11 @@ export const LINKEDIN_URL = "https://www.linkedin.com/company/saberetlec";
 // SABER's WhatsApp Business number: country code and number, digits only
 // (e.g. "593991234567"). Leave empty to hide the WhatsApp buttons.
 export const WHATSAPP_NUMBER = "593969282694";
+export const WHATSAPP_DISPLAY = "+593 96 928 2694";
+
+// The contact form on /contact. Off until email sending (Resend) is set up:
+// see "Pending" in README.md. While off, the page shows email and WhatsApp.
+export const CONTACT_FORM_ENABLED = false;
 
 export const whatsappLink = (text: string) =>
   WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}` : "";

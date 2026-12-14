@@ -23,3 +23,22 @@ npm run dev        # http://localhost:8080
 ## Deploying
 
 Every push to `main` deploys to Vercel automatically.
+
+## Pending
+
+### Contact form (hidden for now)
+
+The form on `/contact` is built but switched off: `CONTACT_FORM_ENABLED = false` in `src/i18n/config.ts`. While it's off, `/contact` shows email and WhatsApp instead, and `/api/contact` answers 404.
+
+A website can't send email by itself, so the form needs an email-sending service. It's written for [Resend](https://resend.com). To turn it on:
+
+1. Sign up at resend.com **with hello@saberetl.com** as the account email. Resend's shared sender (`onboarding@resend.dev`) can then deliver to that address without any DNS setup.
+2. In Resend, create an API key.
+3. In Vercel, under Settings → Environment Variables, add `RESEND_API_KEY` with that key. Never commit it.
+4. Set `CONTACT_FORM_ENABLED = true` and push.
+
+Each message then arrives at hello@saberetl.com with the sender's name, email, company and message; replying answers the sender directly. Optional, later: verify saberetl.com in Resend and set `CONTACT_FROM` (e.g. `SABER website <web@saberetl.com>`) to send from your own domain.
+
+### Web Analytics
+
+`<Analytics />` is already in the page. Turn it on in the Vercel dashboard: the project → Analytics → Enable.

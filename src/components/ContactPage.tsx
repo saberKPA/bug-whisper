@@ -6,7 +6,7 @@ import { ArrowRight, Check, Mail, MessageCircle } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { whatsappLink } from "@/i18n/config";
+import { CONTACT_FORM_ENABLED, WHATSAPP_DISPLAY, whatsappLink } from "@/i18n/config";
 import { cn } from "@/lib/utils";
 
 type Status = "idle" | "sending" | "sent" | "invalid" | "failed";
@@ -24,6 +24,27 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
       </span>
       {children}
     </label>
+  );
+}
+
+function ReachCard({ href, external, onClick, icon, label, value, action }: { href: string; external?: boolean; onClick: () => void; icon: ReactNode; label: string; value: string; action: string }) {
+  return (
+    <a
+      href={href}
+      onClick={onClick}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      className="group flex items-center gap-5 rounded-2xl border border-line bg-surface-raised p-6 transition-colors hover:border-line-2 hover:bg-surface-panel sm:p-7"
+    >
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line-2 bg-surface text-ink">{icon}</span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-small text-ink-4">{label}</span>
+        <span className="block truncate text-title-3 text-ink">{value}</span>
+      </span>
+      <span className="hidden items-center gap-1.5 text-small font-[510] text-ink-3 transition-colors group-hover:text-ink sm:flex">
+        {action}
+        <ArrowRight aria-hidden className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" strokeWidth={1.75} />
+      </span>
+    </a>
   );
 }
 
@@ -73,6 +94,8 @@ export function ContactPage() {
             <p className="mt-6 max-w-[440px] text-large text-ink-2 [text-wrap:pretty]">{p.intro}</p>
           </div>
 
+          {CONTACT_FORM_ENABLED ? (
+            <>
           {/* The form */}
           <div className="rounded-2xl border border-line bg-surface-raised p-6 sm:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
             {status === "sent" ? (
@@ -157,6 +180,33 @@ export function ContactPage() {
               )}
             </ul>
           </div>
+            </>
+          ) : (
+            <>
+          {/* While the form is off: the two ways to reach us, as the main panel */}
+          <div className="grid gap-3 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
+            <ReachCard
+              href={`mailto:${email}`}
+              onClick={() => track("Email click")}
+              icon={<Mail className="h-4 w-4" strokeWidth={1.75} />}
+              label={p.emailLabel}
+              value={email}
+              action={p.emailAction}
+            />
+            {wa && (
+              <ReachCard
+                href={wa}
+                external
+                onClick={() => track("WhatsApp click")}
+                icon={<MessageCircle className="h-4 w-4" strokeWidth={1.75} />}
+                label={p.whatsappLabel}
+                value={WHATSAPP_DISPLAY}
+                action={p.whatsappAction}
+              />
+            )}
+          </div>
+            </>
+          )}
         </div>
       </main>
       <SiteFooter />
